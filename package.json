@@ -1,0 +1,18 @@
+{
+  "name": "@yumg/virtual-studio",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.10.0",
+  "scripts": {
+    "dev": "pnpm --dir apps/web dev",
+    "dev:web": "pnpm --dir apps/web dev",
+    "build:web": "pnpm --dir apps/web build",
+    "typecheck:web": "pnpm --dir apps/web typecheck",
+    "test:web": "pnpm --dir apps/web test",
+    "build": "pnpm build:web && pnpm build:api",
+    "build:api": "if [ -x apps/api/gradlew ]; then apps/api/gradlew -p apps/api build; else gradle -p apps/api build; fi",
+    "test:api": "if [ -x apps/api/gradlew ]; then apps/api/gradlew -p apps/api test; else gradle -p apps/api test; fi",
+    "test": "pnpm test:web && pnpm test:api",
+    "check": "pnpm typecheck:web && pnpm build:web && pnpm test:api"
+  }
+}
