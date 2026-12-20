@@ -27,7 +27,7 @@ fun Application.configureRoutes(services: ServiceContainer) {
     }
 }
 
-private fun ServiceContainer.requireUser(call: ApplicationCall): UserRecord? {
+private suspend fun ServiceContainer.requireUser(call: ApplicationCall): UserRecord? {
     val raw = call.request.headers[HttpHeaders.Authorization]?.removePrefix("Bearer ")
     val user = raw?.let(auth::verify)
     if (user == null) { call.respond(HttpStatusCode.Unauthorized, ErrorResponse("unauthorized", "Bearer token required")); return null }
