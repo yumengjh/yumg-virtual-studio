@@ -1,6 +1,6 @@
 package com.yumg.virtualstudio
 
-import com.typesafe.config.Config
+import io.ktor.server.config.*
 
 data class StudioConfig(
     val databaseUrl: String,
@@ -9,11 +9,11 @@ data class StudioConfig(
     val adminToken: String
 ) {
     companion object {
-        fun from(config: Config) = StudioConfig(
-            databaseUrl = config.getString("virtualStudio.databaseUrl"),
-            jwtSecret = config.getString("virtualStudio.jwtSecret"),
-            startingCredits = config.getInt("virtualStudio.startingCredits"),
-            adminToken = config.getString("virtualStudio.adminToken")
+        fun from(config: ApplicationConfig) = StudioConfig(
+            databaseUrl = config.property("virtualStudio.databaseUrl").getString(),
+            jwtSecret = config.property("virtualStudio.jwtSecret").getString(),
+            startingCredits = config.property("virtualStudio.startingCredits").getString().toInt(),
+            adminToken = config.property("virtualStudio.adminToken").getString()
         )
     }
 }
