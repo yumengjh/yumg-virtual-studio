@@ -37,19 +37,11 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
       - name: Test API
-        shell: bash
-        run: |
-          if [[ -x apps/api/gradlew ]]; then
-            apps/api/gradlew -p apps/api test
-          else
-            gradle -p apps/api test
-          fi
+        run: gradle -p apps/api test
       - name: Build API
-        shell: bash
-        run: |
-          if [[ -x apps/api/gradlew ]]; then
-            apps/api/gradlew -p apps/api build
-          else
-            gradle -p apps/api build
-          fi
+        run: gradle -p apps/api build
